@@ -1,0 +1,145 @@
+import { motion } from 'framer-motion';
+import { Instagram, ExternalLink } from 'lucide-react';
+
+// High-quality Ultimate Frisbee / sport images used as gallery placeholders
+// until the team's own Instagram photos can be embedded directly.
+const photos = [
+    {
+        src: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=600',
+        caption: 'Disc\'Over em ação 🥏',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=600',
+        caption: 'Spirit of the Game 💪',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&q=80&w=600',
+        caption: 'Convívio depois do treino 🍺',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1544919396-104908075677?auto=format&fit=crop&q=80&w=600',
+        caption: 'Alameda da Universidade',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1533560904424-a0c61dc306fc?auto=format&fit=crop&q=80&w=600',
+        caption: 'Equipa unida 🤝',
+    },
+    {
+        src: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600',
+        caption: 'Disc\'Over Lisbon Merch',
+    },
+];
+
+const Gallery = () => {
+    return (
+        <section id="gallery" style={{ backgroundColor: '#131c2e' }}>
+            <div className="container">
+                {/* Header */}
+                <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+                    <h2 className="section-title">Galeria & Instagram</h2>
+                    <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem' }}>
+                        Momentos do campo, do convívio e da nossa família. Segue-nos no Instagram para veres tudo!
+                    </p>
+                    <a
+                        href="https://www.instagram.com/discoverultimatefrisbee/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary"
+                        style={{ textDecoration: 'none' }}
+                    >
+                        <Instagram size={20} /> @discoverultimatefrisbee
+                    </a>
+                </div>
+
+                {/* Photo grid */}
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: '1rem',
+                }}>
+                    {photos.map((photo, i) => (
+                        <motion.a
+                            key={i}
+                            href="https://www.instagram.com/discoverultimatefrisbee/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.07 }}
+                            style={{
+                                display: 'block',
+                                position: 'relative',
+                                borderRadius: '0.75rem',
+                                overflow: 'hidden',
+                                aspectRatio: '1 / 1',
+                                textDecoration: 'none',
+                            }}
+                        >
+                            <img
+                                src={photo.src}
+                                alt={photo.caption}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                                onMouseOver={e => ((e.currentTarget as HTMLImageElement).style.transform = 'scale(1.08)')}
+                                onMouseOut={e => ((e.currentTarget as HTMLImageElement).style.transform = 'scale(1)')}
+                            />
+                            {/* Overlay on hover */}
+                            <div style={{
+                                position: 'absolute',
+                                inset: 0,
+                                background: 'linear-gradient(to top, rgba(15,23,42,0.85) 0%, transparent 60%)',
+                                display: 'flex',
+                                alignItems: 'flex-end',
+                                padding: '1rem',
+                                opacity: 0,
+                                transition: 'opacity 0.3s ease',
+                            }}
+                                onMouseOver={e => (e.currentTarget.style.opacity = '1')}
+                                onMouseOut={e => (e.currentTarget.style.opacity = '0')}
+                            >
+                                <span style={{ color: 'white', fontSize: '0.85rem', fontWeight: '600' }}>{photo.caption}</span>
+                            </div>
+                        </motion.a>
+                    ))}
+                </div>
+
+                {/* Instagram CTA banner */}
+                <motion.a
+                    href="https://www.instagram.com/discoverultimatefrisbee/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="glass-card"
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '2rem 2.5rem',
+                        marginTop: '3rem',
+                        textDecoration: 'none',
+                        color: 'white',
+                        background: 'linear-gradient(135deg, rgba(228,64,95,0.15), rgba(246,173,85,0.1))',
+                        borderColor: 'rgba(228,64,95,0.3)',
+                        flexWrap: 'wrap',
+                        gap: '1rem',
+                    }}
+                >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
+                        <Instagram size={40} color="#E4405F" />
+                        <div>
+                            <div style={{ fontWeight: '800', fontSize: '1.2rem' }}>@discoverultimatefrisbee</div>
+                            <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Segue-nos para as últimas novidades, torneios e aventuras! 🥏</div>
+                        </div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: '700' }}>
+                        Ver no Instagram <ExternalLink size={18} />
+                    </div>
+                </motion.a>
+            </div>
+        </section>
+    );
+};
+
+export default Gallery;
