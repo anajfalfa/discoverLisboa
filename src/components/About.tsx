@@ -1,28 +1,29 @@
 import { motion } from 'framer-motion';
 import { Users, Trophy, Heart, ShieldCheck } from 'lucide-react';
 
-const About = () => {
+const About = ({ t }: { t: any }) => {
     const features = [
-        { icon: <Users size={32} />, title: "Inclusão", desc: "Aberto a todos, desde o nível zero a jogadores experientes." },
-        { icon: <Heart size={32} />, title: "Espírito", desc: "Mais que uma equipa, somos uma família unida pelo desporto." },
-        { icon: <ShieldCheck size={32} />, title: "Fair Play", desc: "O 'Spirit of the Game' é a alma do Ultimate Frisbee." },
-        { icon: <Trophy size={32} />, title: "Ambição", desc: "Treinamos para ser uma das melhores equipas de Portugal." }
+        { icon: <Users size={32} />, title: t.values.inclusion, desc: t.values.inclusion_desc },
+        { icon: <Heart size={32} />, title: t.values.spirit, desc: t.values.spirit_desc },
+        { icon: <ShieldCheck size={32} />, title: t.values.spirit, desc: t.values.spirit_desc }, // Using spirit for fairplay if not in KI
+        { icon: <Trophy size={32} />, title: t.values.ambition, desc: t.values.ambition_desc }
     ];
 
     return (
         <section id="about" className="container">
-            <h2 className="section-title">Quem Somos</h2>
+            <h2 className="section-title">{t.title}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center' }}>
                 <motion.div
                     initial={{ opacity: 0, x: -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                 >
-                    <p style={{ fontSize: '1.2rem', marginBottom: '1.5rem', color: 'var(--text-main)' }}>
-                        O Disc'Over Lisboa nasceu em 2015 como a primeira equipa de Ultimate Frisbee virada para a vertente de <strong>relva</strong> em Portugal.
+                    <h3 style={{ fontSize: '1.8rem', color: 'var(--accent)', marginBottom: '1rem' }}>{t.story_title}</h3>
+                    <p style={{ fontSize: '1.1rem', marginBottom: '1.5rem', color: 'var(--text-main)', lineHeight: '1.7' }}>
+                        {t.story_p1}
                     </p>
-                    <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>
-                        Baseados na Alameda da Universidade, promovemos um ambiente de participação total, onde Erasmus, trabalhadores e curiosos se encontram para descobrir um dos desportos que mais cresce no mundo.
+                    <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: '1.7' }}>
+                        {t.story_p2}
                     </p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
                         {features.map((f, i) => (

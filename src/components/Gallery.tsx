@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Instagram, ExternalLink } from 'lucide-react';
+import MemberGate from './MemberGate';
 
 // High-quality Ultimate Frisbee / sport images used as gallery placeholders
 // until the team's own Instagram photos can be embedded directly.
@@ -30,24 +31,24 @@ const photos = [
     },
 ];
 
-const Gallery = () => {
+const Gallery = ({ t }: { t: any }) => {
     return (
         <section id="gallery" style={{ backgroundColor: '#131c2e' }}>
             <div className="container">
                 {/* Header */}
                 <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                    <h2 className="section-title">Galeria & Instagram</h2>
+                    <h2 className="section-title">{t.title}</h2>
                     <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem' }}>
-                        Momentos do campo, do convívio e da nossa família. Segue-nos no Instagram para veres tudo!
+                        {t.desc}
                     </p>
                     <a
-                        href="https://www.instagram.com/discoverultimatefrisbee/"
+                        href="https://www.instagram.com/discoverlisboateam/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary"
                         style={{ textDecoration: 'none' }}
                     >
-                        <Instagram size={20} /> @discoverultimatefrisbee
+                        <Instagram size={20} /> @discoverlisboateam
                     </a>
                 </div>
 
@@ -60,7 +61,7 @@ const Gallery = () => {
                     {photos.map((photo, i) => (
                         <motion.a
                             key={i}
-                            href="https://www.instagram.com/discoverultimatefrisbee/"
+                            href="https://www.instagram.com/discoverlisboateam/"
                             target="_blank"
                             rel="noopener noreferrer"
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -103,40 +104,66 @@ const Gallery = () => {
                     ))}
                 </div>
 
-                {/* Instagram CTA banner */}
-                <motion.a
-                    href="https://www.instagram.com/discoverultimatefrisbee/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="glass-card"
-                    style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '2rem 2.5rem',
-                        marginTop: '3rem',
-                        textDecoration: 'none',
-                        color: 'white',
-                        background: 'linear-gradient(135deg, rgba(228,64,95,0.15), rgba(246,173,85,0.1))',
-                        borderColor: 'rgba(228,64,95,0.3)',
-                        flexWrap: 'wrap',
-                        gap: '1rem',
-                    }}
-                >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
-                        <Instagram size={40} color="#E4405F" />
-                        <div>
-                            <div style={{ fontWeight: '800', fontSize: '1.2rem' }}>@discoverultimatefrisbee</div>
-                            <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Segue-nos para as últimas novidades, torneios e aventuras! 🥏</div>
+                {/* CTA banners (Members Only Gate) */}
+                <div style={{ marginTop: '5rem' }}>
+                    <MemberGate t={t.members_area}>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                            gap: '1.5rem',
+                        }}>
+                            <a
+                                href="https://drive.google.com/drive/folders/1g6dikTevZA6iOjBSjcLcPRqVcwk1Qh1F"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="glass-card"
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '1.5rem 2rem',
+                                    textDecoration: 'none',
+                                    color: 'white',
+                                    background: 'rgba(255, 255, 255, 0.05)',
+                                }}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                    <ExternalLink size={30} color="#4285F4" />
+                                    <div>
+                                        <div style={{ fontWeight: '800', fontSize: '1.1rem' }}>{t.drive_cta}</div>
+                                        <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{t.drive_desc}</div>
+                                    </div>
+                                </div>
+                                <ExternalLink size={18} color="var(--accent)" />
+                            </a>
+
+                            <a
+                                href="https://youtube.com/playlist?list=PLcTzOZSOf-cLlYk-Bm_xKBJbgUub7UIeU"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="glass-card"
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '1.5rem 2rem',
+                                    textDecoration: 'none',
+                                    color: 'white',
+                                    background: 'rgba(255, 0, 0, 0.05)',
+                                }}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                    <ExternalLink size={30} color="#FF0000" />
+                                    <div>
+                                        <div style={{ fontWeight: '800', fontSize: '1.1rem' }}>{t.yt_cta}</div>
+                                        <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{t.yt_desc}</div>
+                                    </div>
+                                </div>
+                                <ExternalLink size={18} color="var(--accent)" />
+                            </a>
                         </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: '700' }}>
-                        Ver no Instagram <ExternalLink size={18} />
-                    </div>
-                </motion.a>
+                    </MemberGate>
+                </div>
             </div>
         </section>
     );

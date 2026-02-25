@@ -1,17 +1,19 @@
 import { motion } from 'framer-motion';
 import { Clock, MapPin } from 'lucide-react';
 
-const Schedule = () => {
+const Schedule = ({ t }: { t: any }) => {
     const sessions = [
-        { day: "Terça-feira", time: "19:00 - 21:00", loc: "Alameda da Universidade", type: "Relva / Open" },
-        { day: "Quinta-feira", time: "19:00 - 21:00", loc: "Alameda da Universidade", type: "Relva / Iniciantes" },
-        { day: "Sábado / Domingo", time: "Horário variável", loc: "Jamor (Geralmente)", type: "Relva / Ocasional", note: "Sessões nem sempre garantidas - confirmar via Instagram" }
+        { day: t.days.tuesday, time: "19:00 - 21:00", loc: "Cidade Universitária", maps: "https://goo.gl/maps/VBCVir6GZcD2", type: t.types.open },
+        { day: t.days.thursday, time: "19:00 - 21:00", loc: "Cidade Universitária", maps: "https://goo.gl/maps/VBCVir6GZcD2", type: t.types.beginners },
+        { day: t.days.weekend, time: "Horário variável", loc: "Jamor (Geralmente)", type: t.types.occasional, note: t.note }
     ];
+
+    const calendarUrl = "https://docs.google.com/spreadsheets/d/1-Tp-eYVYLUsjCGGV_4qvKhRwuDRMXn5gM7AwNLmS1YU/edit?usp=sharing";
 
     return (
         <section id="training" style={{ backgroundColor: '#131c2e' }}>
             <div className="container">
-                <h2 className="section-title">Treinos</h2>
+                <h2 className="section-title">{t.title}</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
                     {sessions.map((session, i) => (
                         <motion.div
@@ -36,7 +38,13 @@ const Schedule = () => {
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', color: 'var(--text-muted)' }}>
                                     <MapPin size={18} />
-                                    <span>{session.loc}</span>
+                                    {session.maps ? (
+                                        <a href={session.maps} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+                                            {session.loc}
+                                        </a>
+                                    ) : (
+                                        <span>{session.loc}</span>
+                                    )}
                                 </div>
                                 {session.note && (
                                     <div style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--accent)', fontStyle: 'italic' }}>
@@ -48,8 +56,13 @@ const Schedule = () => {
                     ))}
                 </div>
                 <div style={{ marginTop: '3rem', textAlign: 'center' }}>
+                    <div style={{ marginBottom: '2rem' }}>
+                        <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ textDecoration: 'none' }}>
+                            {t.calendar_cta}
+                        </a>
+                    </div>
                     <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-                        Não precisas de trazer nada para além de roupa desportiva e água. O disco e a diversão são por nossa conta!
+                        {t.footer_note}
                     </p>
                 </div>
             </div>

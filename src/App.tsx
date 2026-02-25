@@ -6,20 +6,26 @@ import Shop from './components/Shop';
 import Club from './components/Club';
 import Community from './components/Community';
 import Gallery from './components/Gallery';
-import { Instagram, Facebook, Mail, Menu, X } from 'lucide-react';
-
-const NAV_LINKS = [
-  { href: '#about', label: 'Sobre' },
-  { href: '#training', label: 'Treinos' },
-  { href: '#club', label: 'Clube' },
-  { href: '#community', label: 'Comunidade' },
-  { href: '#gallery', label: 'Galeria' },
-  { href: '#shop', label: 'Loja' },
-  { href: '#contact', label: 'Contacto' },
-];
+import Members from './components/Members';
+import Join from './components/Join';
+import { Instagram, Facebook, Mail, Menu, X, Globe } from 'lucide-react';
+import { translations } from './translations';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<'pt' | 'en'>('pt');
+  const t = translations[language];
+
+  const NAV_LINKS = [
+    { href: '#about', label: t.nav.about },
+    { href: '#training', label: t.nav.training },
+    { href: '#club', label: t.nav.club },
+    { href: '#community', label: t.nav.community },
+    { href: '#members', label: t.nav.members },
+    { href: '#gallery', label: t.nav.gallery },
+    { href: '#shop', label: t.nav.shop },
+    { href: '#join', label: t.nav.contact },
+  ];
 
   return (
     <main>
@@ -39,24 +45,49 @@ function App() {
             DISC'OVER <span style={{ color: 'white' }}>LISBOA</span>
           </a>
 
-          {/* Desktop links */}
-          <div className="nav-links" style={{ display: 'flex', gap: '2rem', fontWeight: '600', fontSize: '0.9rem' }}>
-            {NAV_LINKS.map(l => (
-              <a key={l.href} href={l.href} style={{ color: 'var(--text-muted)', transition: 'color 0.2s' }}
-                onMouseOver={e => (e.currentTarget.style.color = 'white')}
-                onMouseOut={e => (e.currentTarget.style.color = 'var(--text-muted)')}
-              >{l.label}</a>
-            ))}
-          </div>
+          {/* Nav & Language Control */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+            {/* Desktop links */}
+            <div className="nav-links" style={{ display: 'flex', gap: '1.5rem', fontWeight: '600', fontSize: '0.85rem' }}>
+              {NAV_LINKS.map(l => (
+                <a key={l.href} href={l.href} style={{ color: 'var(--text-muted)', transition: 'color 0.2s', textDecoration: 'none' }}
+                  onMouseOver={e => (e.currentTarget.style.color = 'white')}
+                  onMouseOut={e => (e.currentTarget.style.color = 'var(--text-muted)')}
+                >{l.label}</a>
+              ))}
+            </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="nav-hamburger"
-            onClick={() => setMenuOpen(o => !o)}
-            style={{ display: 'none', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: '0.5rem' }}
-          >
-            {menuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+            {/* Language Toggle */}
+            <button
+              onClick={() => setLanguage(l => l === 'pt' ? 'en' : 'pt')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                background: 'rgba(255, 255, 255, 0.05)',
+                border: '1px solid var(--glass-border)',
+                borderRadius: '2rem',
+                padding: '0.4rem 0.8rem',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '0.8rem',
+                fontWeight: 'bold',
+                textTransform: 'uppercase'
+              }}
+            >
+              <Globe size={14} color="var(--accent)" />
+              {language}
+            </button>
+
+            {/* Mobile hamburger */}
+            <button
+              className="nav-hamburger"
+              onClick={() => setMenuOpen(o => !o)}
+              style={{ display: 'none', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: '0.5rem' }}
+            >
+              {menuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile dropdown */}
@@ -75,52 +106,40 @@ function App() {
         )}
       </nav>
 
-      <Hero />
-      <About />
-      <Schedule />
-      <Club />
-      <Community />
-      <Gallery />
-      <Shop />
+      <Hero t={t.hero} language={language} />
+      <About t={t.about} />
+      <Schedule t={t.training} />
+      <Club t={t.club} />
+      <Community t={t.community} />
+      <Members t={t.members} language={language} />
+      <Gallery t={t.gallery} />
+      <Shop t={t.shop} />
+      <Join t={t} />
 
-      {/* Contact Section */}
-      <section id="contact" className="container" style={{ textAlign: 'center' }}>
-        <h2 className="section-title">Queres Experimentar?</h2>
-        <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginBottom: '3rem', maxWidth: '550px', margin: '0 auto 3rem' }}>
-          Aparece num treino sem compromisso, ou envia-nos uma mensagem!
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-          <a href="https://www.instagram.com/discoverultimatefrisbee/" target="_blank" rel="noopener noreferrer"
-            className="glass-card"
-            style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.8rem', width: '150px', textDecoration: 'none', color: 'white' }}>
-            <Instagram size={32} color="#E4405F" />
-            <span style={{ fontWeight: '600' }}>Instagram</span>
-          </a>
-          <a href="https://www.facebook.com/ultimatediscoverlisboa" target="_blank" rel="noopener noreferrer"
-            className="glass-card"
-            style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.8rem', width: '150px', textDecoration: 'none', color: 'white' }}>
-            <Facebook size={32} color="#1877F2" />
-            <span style={{ fontWeight: '600' }}>Facebook</span>
-          </a>
-          <a href="mailto:discover.lisboa@gmail.com"
-            className="glass-card"
-            style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.8rem', width: '150px', textDecoration: 'none', color: 'white' }}>
-            <Mail size={32} color="var(--accent)" />
-            <span style={{ fontWeight: '600' }}>Email</span>
-          </a>
-        </div>
-      </section>
-
-      <footer style={{ padding: '3rem 0 2rem', borderTop: '1px solid var(--glass-border)', textAlign: 'center', marginTop: '6rem' }}>
-        <div style={{ color: 'var(--accent)', fontFamily: 'var(--font-heading)', fontWeight: '900', fontSize: '1.2rem', marginBottom: '0.5rem' }}>
+      {/* Footer */}
+      <footer style={{ padding: '4rem 0 3rem', borderTop: '1px solid var(--glass-border)', textAlign: 'center', marginTop: '6rem' }}>
+        <div style={{ color: 'var(--accent)', fontFamily: 'var(--font-heading)', fontWeight: '900', fontSize: '1.5rem', marginBottom: '1rem' }}>
           DISC'OVER <span style={{ color: 'white' }}>LISBOA</span>
         </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginBottom: '2rem' }}>
+          <a href="https://www.instagram.com/discoverlisboateam/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>
+            <Instagram size={24} />
+          </a>
+          <a href="https://www.facebook.com/ultimatediscoverlisboa" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>
+            <Facebook size={24} />
+          </a>
+          <a href="mailto:discover.lisboa@gmail.com" style={{ color: 'var(--text-muted)' }}>
+            <Mail size={24} />
+          </a>
+        </div>
+
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
           Alameda da Universidade, 1649-013 Lisboa &nbsp;·&nbsp;
-          <a href="mailto:discover.lisboa@gmail.com" style={{ color: 'var(--accent)' }}>discover.lisboa@gmail.com</a>
+          <a href="mailto:discover.lisboa@gmail.com" style={{ color: 'var(--accent)', textDecoration: 'none' }}>discover.lisboa@gmail.com</a>
         </p>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '1rem' }}>
-          © 2025 Disc'Over Lisboa — 1ª Equipa de Ultimate Frisbee de Relva em Portugal
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '1.5rem', opacity: 0.6 }}>
+          © 2025-2026 Disc'Over Lisboa — {t.about.story_p2.split(',')[0]} — {t.footer.rights}
         </p>
       </footer>
     </main>

@@ -36,13 +36,48 @@ const products = [
     }
 ];
 
-const Shop = () => {
+const Shop = ({ t }: { t: any }) => {
+    const products = [
+        {
+            id: 1,
+            name: "Disco Oficial Disc'Over",
+            price: "13€",
+            category: "Equipamento", // Category names should probably be in translation too if we want full i18n
+            image: "https://images.unsplash.com/photo-1591117207239-788cd8cd9e9c?auto=format&fit=crop&q=80",
+            description: "175g Ultrastar - O padrão mundial para Ultimate Frisbee."
+        },
+        {
+            id: 2,
+            name: "Jersey Jogo (Home)",
+            price: "35€",
+            category: "Vestuário",
+            image: "https://images.unsplash.com/photo-1581067724903-81a159296628?auto=format&fit=crop&q=80",
+            description: "Material respirável de alta performance com design exclusivo 2024."
+        },
+        {
+            id: 3,
+            name: "Hoodie Disc'Over",
+            price: "40€",
+            category: "Vestuário",
+            image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80",
+            description: "Quente e confortável, perfeito para as noites de treino na Alameda."
+        },
+        {
+            id: 4,
+            name: "Pack Iniciante",
+            price: "45€",
+            category: "Bundle",
+            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80",
+            description: "Inclui 1 Disco + 1 Jersey. Tudo o que precisas para começar."
+        }
+    ];
+
     return (
         <section id="shop" className="container">
             <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                <h2 className="section-title">Merch & Discos</h2>
+                <h2 className="section-title">{t.title}</h2>
                 <p style={{ color: 'var(--text-muted)', maxWidth: '700px', margin: '0 auto', fontSize: '1.1rem' }}>
-                    Leva o espírito do Disc'Over contigo. Equipamento de alta qualidade para jogadores e fãs.
+                    {t.desc}
                 </p>
             </div>
 
@@ -93,7 +128,7 @@ const Shop = () => {
                                 className="btn-primary"
                                 style={{ width: '100%', justifyContent: 'center' }}
                             >
-                                Encomendar via Email
+                                {t.order_cta}
                             </button>
                         </div>
                     </motion.div>
@@ -103,7 +138,7 @@ const Shop = () => {
             <div className="glass-card" style={{ marginTop: '4rem', padding: '2rem', textAlign: 'center', borderStyle: 'dashed' }}>
                 <p style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', fontSize: '1.1rem' }}>
                     <Star color="var(--accent)" fill="var(--accent)" />
-                    Também podes comprar discos diretamente nos treinos! Fala com os capitães.
+                    {t.discs_note}
                 </p>
             </div>
         </section>

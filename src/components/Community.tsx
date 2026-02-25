@@ -1,21 +1,21 @@
 import { motion } from 'framer-motion';
 import { Heart, Coffee, Globe, Camera } from 'lucide-react';
 
-const Community = () => {
+const Community = ({ t }: { t: any }) => {
     const activities = [
-        { icon: Coffee, title: "Copos Pós-Treino", desc: "A tradição do 3º tempo é sagrada. Convertemos o suor em convívio." },
-        { icon: Globe, title: "Iniciativas APUDD", desc: "Apoiamos o crescimento da modalidade em Portugal com a Federação." },
-        { icon: Camera, title: "Torneios & Eventos", desc: "Participamos em competições nacionais e organizamos os nossos beernicks." },
-        { icon: Heart, title: "Team Building", desc: "Fins de semana dedicados a fortalecer os laços da nossa família." }
+        { icon: Coffee, title: t.activities.drinks, desc: t.activities.drinks_desc },
+        { icon: Globe, title: t.activities.apudd, desc: t.activities.apudd_desc },
+        { icon: Camera, title: t.activities.tournaments, desc: t.activities.tournaments_desc },
+        { icon: Heart, title: t.activities.tb, desc: t.activities.tb_desc }
     ];
 
     return (
         <section id="community" style={{ background: 'linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80") center/cover fixed' }}>
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                    <h2 className="section-title">Comunidade</h2>
+                    <h2 className="section-title">{t.title}</h2>
                     <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto' }}>
-                        "Se estás farto dos desportos tradicionais, o Ultimate Frisbee é para ti! Pelo menos experimenta a bárbara experiência."
+                        {t.desc}
                     </p>
                 </div>
 
@@ -48,9 +48,9 @@ const Community = () => {
                 >
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center' }}>
                         <div>
-                            <h3 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>O Espírito do Jogo</h3>
+                            <h3 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>{t.spirit_title}</h3>
                             <p style={{ color: 'var(--text-muted)', lineHeight: '1.8' }}>
-                                No Ultimate, não há árbitros. O fair-play e a comunicação entre jogadores são fundamentais. É esta cultura que levamos para fora de campo, criando amizades que duram uma vida.
+                                {t.spirit_desc}
                             </p>
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-const Hero = () => {
+const Hero = ({ t, language }: { t: any, language: string }) => {
   return (
     <section
       className="hero"
@@ -49,26 +49,36 @@ const Hero = () => {
               fontSize: '0.8rem',
             }}
           >
-            🥏 Lisboa, Portugal
+            🥏 {t.location}
           </motion.div>
 
+          {/* Correctly handle title with highlighted accent */}
           <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', marginBottom: '1.5rem', letterSpacing: '-1px' }}>
-            O teu primeiro passo na{' '}
+            {t.title.split(`{${t.title_accent}}`)[0]}
             <span style={{
               background: 'linear-gradient(to right, var(--accent), #f97316)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
-            }}>relva</span>.
+            }}>{t.title_accent}</span>
+            {t.title.split(`{${t.title_accent}}`)[1]}
           </h1>
 
           <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginBottom: '2.5rem', maxWidth: '600px', lineHeight: '1.8' }}>
-            Somos a primeira? equipa de Ultimate Frisbee de relva em Portugal. Treinos inclusivos, comunidade vibrante e espírito de jogo único — na Alameda da Universidade.
+            {t.desc}
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <a href="#training" className="btn-primary" style={{ textDecoration: 'none' }}>
-              Treina Connosco <ArrowRight size={20} />
+              {t.cta_primary} <ArrowRight size={20} />
+            </a>
+            <a href="#join" className="btn-primary" style={{
+              textDecoration: 'none',
+              background: 'transparent',
+              border: '2px solid var(--accent)',
+              color: 'var(--accent)'
+            }}>
+              {language === 'pt' ? 'Quero Pertencer' : 'I Want to Join'}
             </a>
             <a
               href="#about"
@@ -88,7 +98,7 @@ const Hero = () => {
               onMouseOver={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
               onMouseOut={e => (e.currentTarget.style.borderColor = 'var(--glass-border)')}
             >
-              Saber mais
+              {t.cta_secondary}
             </a>
           </div>
 
@@ -100,9 +110,9 @@ const Hero = () => {
             style={{ display: 'flex', gap: '3rem', marginTop: '4rem', flexWrap: 'wrap' }}
           >
             {[
-              { n: '30+', label: 'Jogadores' },
-              { n: '2015', label: 'Fundado em' },
-              { n: '3x', label: 'Treinos/semana' },
+              { n: '30+', label: t.stats.players },
+              { n: '2015', label: t.stats.founded },
+              { n: '3x', label: t.stats.sessions },
             ].map((stat) => (
               <div key={stat.label}>
                 <div style={{ fontSize: '2rem', fontWeight: '900', color: 'var(--accent)' }}>{stat.n}</div>
